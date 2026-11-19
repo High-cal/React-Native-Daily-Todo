@@ -2,41 +2,29 @@ import { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, Button, Alert, FlatList, TextInput} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useTasks } from '../../context/TaskContext';
 import Seperator from '../../components/seperator';
-import List from './list';
+import TaskItem from '../../components/TaskItem';
 
 export default function App() {
-  const [tasks, setTasks] = useState([]);
+  const { tasks, toggleTask } = useTasks();
 
-  const addTask = (text) => {
-    setTasks((prev) => [
-      ...prev,
-      { id: Date.now().toString(), text}
-    ]); 
+  const lagTest = () => {
+    Alert.alert('not lagging')
   };
 
-  const deleteTask = (id) => {
-    setTasks((prev) => prev.filter((t) => t.id !== id))
-  };
-
-  const onPress = () => {
-    Alert.alert('not lagging');
-  };
   return (
     <SafeAreaView style={styles.container}>
       <Text style={styles.title}>Daily Todo</Text>
       <Seperator />
-      <List onAddTask={addTask}/>
       <FlatList
         data={tasks}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <Text onPress={() => deleteTask(item.id)} style={styles.taskItem}>
-            {item.text}
-          </Text>
+          <TaskItem task={item} onToggle={() => toggleTask(item.id)}/>
         )}
       />
-      <Button onPress={onPress} title="I am A test"/>
+      <Button onPress={lagTest} title="Press for lag"/>
       <StatusBar style="auto" />
     </SafeAreaView>
   );
@@ -55,7 +43,6 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     textAlign: 'left',
     paddingLeft: 10,
-    alignitems: 'flex-start',
   },
   message: {
     textAlign: 'center',

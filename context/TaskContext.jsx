@@ -8,13 +8,13 @@ export function TaskProvider({ children }) {
     const addTask = (task) => {
         setTasks((prev) => [
             ...prev,
-            {id: Date.now().toString(), text, done: false },
+            {id: Date.now().toString(), task, done: false },
             ]);
         };
 
     const editTask = (id, newTask) => {
         setTasks((prev) => 
-        prev.map((t)=> (t.id === id ? {...t, text: newTask} : t))
+        prev.map((t)=> (t.id === id ? {...t, task: newTask} : t))
         );
     };
 

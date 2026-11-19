@@ -3,7 +3,7 @@ import { useState } from 'react'
 
 export default function TaskItem({ task, onToggle, onEdit, onDelete }) {
   const [isEditing, setIsEditing] = useState(false);
-  const [draft, setDraft] = useState(task, text);
+  const [draft, setDraft] = useState(task, task);
 
   const handleSave = () => {
     if (draft.trim().length > 0) onEdit(task.id, draft.trim());
@@ -75,6 +75,7 @@ const styles = StyleSheet.create({
   text: {
     fontSize: 16,
     flexShrink: 1,
+    color: '#1A1A1E',
   },
   textDone: {
     textDecorationLine: 'line-through',

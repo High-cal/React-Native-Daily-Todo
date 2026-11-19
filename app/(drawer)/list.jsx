@@ -1,8 +1,8 @@
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text, StyleSheet, TextInput, FlatList } from 'react-native';
 import { useState } from 'react';
-import TaskItem from '../../components'
-import { useTasks } from '../../context/TaskContext'
+import TaskItem from '../../components/TaskItem';
+import { useTasks } from '../../context/TaskContext';
 
 
 export default function List() {
