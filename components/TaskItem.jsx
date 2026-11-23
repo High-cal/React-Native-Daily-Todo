@@ -3,7 +3,7 @@ import { useState } from 'react'
 
 export default function TaskItem({ task, onToggle, onEdit, onDelete }) {
   const [isEditing, setIsEditing] = useState(false);
-  const [draft, setDraft] = useState(task, task);
+  const [draft, setDraft] = useState(task.text);
 
   const handleSave = () => {
     if (draft.trim().length > 0) onEdit(task.id, draft.trim());
@@ -19,9 +19,9 @@ export default function TaskItem({ task, onToggle, onEdit, onDelete }) {
           onChangeText={setDraft}
           onSubmitEditing={handleSave}
           autoFocus
-          returnKeyType='Done'
+          returnKeyType='done'
         />
-        <Pressable>
+        <Pressable onPress={handleSave}>
           <Text style={styles.actionText}>Save</Text>
         </Pressable>
       </View>
@@ -29,13 +29,14 @@ export default function TaskItem({ task, onToggle, onEdit, onDelete }) {
   }
   
   return (
-  <View style={styles.container}>
+  <Pressable style={styles.container} onPress={onToggle}>
       <Text
-        onPress={onToggle}
-        style={[styles.text, task.done && styles.textDone]}
-      >
+        style={[styles.text, task.done && styles.textDone]}>
         {task.text}
       </Text>
+      {task.done && onToggle && (
+        <View style={styles.strike} pointerEvents='none'/>
+      )}
       {(onEdit || onDelete) && (
         <View style={styles.actions}>
           {onEdit && (
@@ -55,7 +56,7 @@ export default function TaskItem({ task, onToggle, onEdit, onDelete }) {
           )}
         </View>
       )}
-    </View>
+    </Pressable>
   );
 }
 
@@ -64,6 +65,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    backgroundColor: '#fff',
     borderWidth: 1,
     borderColor: '#1A1A1E',
     borderRadius: 6,
@@ -73,13 +75,21 @@ const styles = StyleSheet.create({
     marginHorizontal: 10,
   },
   text: {
-    fontSize: 16,
+    fontSize: 12,
     flexShrink: 1,
     color: '#1A1A1E',
   },
   textDone: {
     textDecorationLine: 'line-through',
     color: '#888'
+  },
+  strike: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: '50%',
+    height: 2,
+    backgroundColor: '#1A1A1E',
   },
   actions: {
     flexDirection: 'row',
@@ -94,6 +104,7 @@ const styles = StyleSheet.create({
     flex: 1,
     borderBottomWidth: 1,
     borderColor: '#1A1A1E',
+    color: '#1A1A1E',
     fontSize: 16,
     paddingVertical: 2,
     marginRight: 10
