@@ -35,7 +35,9 @@ export default function TaskItem({ task, onToggle, onEdit, onDelete }) {
         {task.text}
       </Text>
       {task.done && onToggle && (
-        <View style={styles.strike} pointerEvents='none'/>
+        <View style={styles.strikeOverlay} pointerEvents='none'>
+          <View style={styles.strikeLine} />
+        </View>
       )}
       {(onEdit || onDelete) && (
         <View style={styles.actions}>
@@ -75,21 +77,26 @@ const styles = StyleSheet.create({
     marginHorizontal: 10,
   },
   text: {
-    fontSize: 12,
+    fontSize: 16,
     flexShrink: 1,
     color: '#1A1A1E',
+    includepadding: false,
+    textAlignVertical: 'center',
   },
   textDone: {
-    textDecorationLine: 'line-through',
     color: '#888'
   },
-  strike: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    top: '50%',
+  strikeLine: {
     height: 2,
     backgroundColor: '#1A1A1E',
+  },
+  strikeOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    justifyContent: 'center',
   },
   actions: {
     flexDirection: 'row',
