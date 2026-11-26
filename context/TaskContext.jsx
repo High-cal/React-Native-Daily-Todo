@@ -1,10 +1,43 @@
-import { createContext, useContext, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const TaskContext = createContext(null);
+const STORAGE_KEY = 'tasks';
 
 export function TaskProvider({ children }) {
     const [tasks, setTasks] = useState([]);
-    
+    const [loaded, setLoaded] = useState(false);
+
+    //Load saved task, when opening app
+    useEffect(() => {
+        const loadTasks = async () => {
+            try {
+                const saved = await AsyncStorage.getItem(STORAGE_KEY);
+                if (saved !== null) {
+                    setTasks(JSON.parse(saved));
+                }
+            } catch (e) {
+                console.log('Failed To Load Task', e);    
+            } finally {
+                setLoaded(true);
+            }
+        };
+        loadTasks();
+    }, []);
+
+    //Save Task after editing the task
+    useEffect(() => {
+        if (!loaded) return;
+        const saveTasks = async () => {
+            try {
+                await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+            } catch (e) {
+                console.log('Failed to save tasks', e);
+            }
+        };
+        saveTasks();
+    }, [tasks, loaded]);
+
     const addTask = (task) => {
         setTasks((prev) => [
             ...prev,

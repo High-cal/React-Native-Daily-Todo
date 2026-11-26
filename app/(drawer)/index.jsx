@@ -24,8 +24,6 @@ export default function App() {
           <TaskItem task={item} onToggle={() => toggleTask(item.id)}/>
         )}
       />
-      <Button onPress={lagTest} title="Press for lag"/>
-      <StatusBar style="auto" />
     </SafeAreaView>
   );
 }
