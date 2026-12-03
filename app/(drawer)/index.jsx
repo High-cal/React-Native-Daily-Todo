@@ -9,6 +9,7 @@ import TaskItem from '../../components/TaskItem';
 export default function App() {
   const { tasks, toggleTask } = useTasks();
 
+
   const lagTest = () => {
     Alert.alert('not lagging')
   };

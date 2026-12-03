@@ -3,6 +3,15 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const TaskContext = createContext(null);
 const STORAGE_KEY = 'tasks';
+const LAST_RESET_KEY = 'lastReset';
+const getToday = () => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart (2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
 
 export function TaskProvider({ children }) {
     const [tasks, setTasks] = useState([]);
@@ -13,9 +22,15 @@ export function TaskProvider({ children }) {
         const loadTasks = async () => {
             try {
                 const saved = await AsyncStorage.getItem(STORAGE_KEY);
-                if (saved !== null) {
-                    setTasks(JSON.parse(saved));
+                const lastReset = await AsyncStorage.getItem(LAST_RESET_KEY);
+                const today = getToday();
+                
+                let loadedTasks = saved !== null ? JSON.parse(saved) : [];
+                if (lastReset !== today) {
+                    loadedTasks = loadedTasks.map((t) => ({ ...t, done: false}));
+                    await AsyncStorage.setItem(LAST_RESET_KEY, today);
                 }
+                setTasks(loadedTasks);
             } catch (e) {
                 console.log('Failed To Load Task', e);    
             } finally {
