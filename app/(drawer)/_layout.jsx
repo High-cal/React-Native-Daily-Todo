@@ -15,7 +15,7 @@ export default function Layout() {
                 }}
             />
             <Drawer.Screen 
-                name='tomorrow'
+                name='temp-tasks'
                 options={{
                     drawerLabel: "Add New Task for Tomorrow",
                     title: 'Add New Tasks for Tomorrow'
